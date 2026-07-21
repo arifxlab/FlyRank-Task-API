@@ -1,21 +1,17 @@
 from fastapi.testclient import TestClient
 
-from app.main import app
 
-client = TestClient(app)
-
-
-def test_root():
+def test_root(client: TestClient):
     response = client.get("/")
     assert response.status_code == 200
 
 
-def test_get_tasks():
+def test_get_tasks(client: TestClient):
     response = client.get("/api/v1/tasks/")
     assert response.status_code == 200
 
 
-def test_create_task():
+def test_create_task(client: TestClient):
     response = client.post(
         "/api/v1/tasks/",
         json={"title": "Pytest Task"},
@@ -25,7 +21,6 @@ def test_create_task():
     assert response.json()["title"] == "Pytest Task"
 
 
-def test_get_invalid_task():
+def test_get_invalid_task(client: TestClient):
     response = client.get("/api/v1/tasks/999999")
-
     assert response.status_code == 404
