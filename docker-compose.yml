@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    container_name: flyrank-task-api
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - .:/app
+      - sqlite_data:/app/data
+
+    environment:
+      DATABASE_URL: sqlite:///data/tasks.db
+      DEBUG: "False"
+
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
